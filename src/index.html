@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, minimal-ui"
+    />
+    <!-- PWA 和全屏模式 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#18181b" />
+
+    <!-- 强制全屏显示 -->
+    <meta name="apple-mobile-web-app-title" content="HoopStrategist" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <title>HoopStrategist - Basketball Tactics Board</title>
+    <meta name="description" content="Interactive basketball tactics board with AI coach" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/index.css" />
+    <style>
+      html,
+      body {
+        overscroll-behavior: none;
+        touch-action: manipulation;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* 使用动态视口高度，避免移动浏览器地址栏影响 */
+      html {
+        height: 100vh;
+        height: 100dvh; /* 动态视口高度 - 排除浏览器 UI */
+        height: -webkit-fill-available;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        min-height: -webkit-fill-available;
+        /* 支持安全区域 */
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+      }
+
+      #root {
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+
+      /* 全屏模式样式 */
+      :fullscreen,
+      :-webkit-full-screen,
+      :-moz-full-screen,
+      :-ms-fullscreen {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+      }
+
+      /* 横屏优化 */
+      @media (orientation: landscape) {
+        html,
+        body,
+        #root {
+          height: 100vh;
+          height: 100dvh;
+          height: -webkit-fill-available;
+        }
+      }
+
+      /* 隐藏滚动条 */
+      ::-webkit-scrollbar {
+        display: none;
+      }
+
+      * {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="bg-zinc-900 text-white h-screen w-screen overflow-hidden selection:bg-blue-500">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+
+    <!-- 移动端全屏优化脚本 -->
+    <script>
+      // 防止双击缩放
+      let lastTouchEnd = 0;
+      document.addEventListener(
+        'touchend',
+        function (event) {
+          const now = Date.now();
+          if (now - lastTouchEnd <= 300) {
+            event.preventDefault();
+          }
+          lastTouchEnd = now;
+        },
+        false
+      );
+
+      // 防止长按菜单
+      document.addEventListener(
+        'contextmenu',
+        function (e) {
+          e.preventDefault();
+        },
+        false
+      );
+
+      // 隐藏地址栏
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          window.scrollTo(0, 1);
+        }, 0);
+      });
+
+      // 监听方向变化，重新隐藏地址栏
+      window.addEventListener('orientationchange', function () {
+        setTimeout(function () {
+          window.scrollTo(0, 1);
+        }, 100);
+      });
+    </script>
+  </body>
+</html>
